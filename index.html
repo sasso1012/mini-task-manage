@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header class="header">
+      <h1>Mini Task Manager</h1>
+      <p>Organize, track, and complete your tasks efficiently</p>
+    </header>
+
+    <!-- 2. Dashboard (الإحصائيات) -->
+    <section class="dashboard">
+      <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p id="totalCount">0</p>
+      </div>
+      <div class="stat-card pending">
+        <h3>Pending</h3>
+        <p id="pendingCount">0</p>
+      </div>
+      <div class="stat-card progress">
+        <h3>In Progress</h3>
+        <p id="progressCount">0</p>
+      </div>
+      <div class="stat-card completed">
+        <h3>Completed</h3>
+        <p id="completedCount">0</p>
+      </div>
+    </section>
+
+    <!-- 3. Add / Edit Task Form -->
+    <section class="form-section">
+      <h2 id="formTitle">Add New Task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        
+        <div class="form-group">
+          <label for="title">Task Title *</label>
+          <input type="text" id="title" placeholder="Enter task title..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Task Description</label>
+          <textarea id="description" rows="2" placeholder="Enter task details..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Pending" selected>Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dueDate">Due Date *</label>
+            <input type="date" id="dueDate" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn-primary">Add Task</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Search & Filter -->
+    <section class="filter-section">
+      <input type="text" id="searchInput" placeholder="Search tasks by title..." />
+      
+      <select id="filterStatus">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <select id="filterPriority">
+        <option value="All">All Priorities</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </section>
+
+    <!-- 5. Tasks List -->
+    <section class="tasks-section">
+      <div id="tasksContainer" class="tasks-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <p>No tasks found. Start by adding a new task above!</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+  </html>
+  
